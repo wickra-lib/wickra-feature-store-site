@@ -1,10 +1,10 @@
 ---
 layout: home
-title: Wickra Feature Store — ML-ready feature matrices from market data
+title: "Wickra Feature Store — ML feature matrices from market data"
 titleTemplate: false
 
 hero:
-  name: "Wickra Feature Store"
+  name: "Wickra Feature Store "
   text: "One spec. A feature matrix."
   tagline: "Fold OHLCV and microstructure event streams into ML-ready feature/label matrices over 495 streaming indicators. A build is a JSON FeatureSpec — data, not code — deterministic and byte-identical across ten languages."
   image:
@@ -144,6 +144,11 @@ Wickra Feature Store is part of the [Wickra](https://wickra.org) ecosystem. Ever
 feature column draws on the 495 O(1) streaming indicators the backtest registry
 resolves from [`wickra-core`](https://github.com/wickra-lib/wickra), so a matrix sees exactly
 the same numbers a backtest or a live chart would.
+
+The core itself ships more indicators than the registry carries: the registry
+takes every indicator a strategy can read as a number on each bar, and leaves
+out the few whose output is a table or optional (time-of-day profiles, the
+footprint, Ichimoku, Williams fractals), which `wickra-core` serves directly.
 
 > Wickra Feature Store is a software library, not a trading system, and comes with
 > no warranty — use at your own risk.

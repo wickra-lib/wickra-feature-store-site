@@ -13,3 +13,22 @@ Wickra Feature Store folds a serde `FeatureSpec` (a universe, an ordered list of
 ## Ecosystem
 - [Wickra](https://wickra.org): The core streaming-indicator library the feature store is built on.
 - [Docs](https://docs.wickra.org): Documentation for the Wickra core.
+
+## Pages
+
+- [Demo](https://feature-store.wickra.org/demo): the indicator core running in the browser.
+- [Benchmarks](https://feature-store.wickra.org/benchmarks): measured cost, with the commands that reproduce it.
+- [About](https://feature-store.wickra.org/about): what it is, who it is for, how it is built.
+- [Wickra Feature Store for Rust](https://feature-store.wickra.org/api/rust): install line and a first example.
+- [Wickra Feature Store for Python](https://feature-store.wickra.org/api/python): install line and a first example.
+- [Wickra Feature Store for Node.js](https://feature-store.wickra.org/api/node): install line and a first example.
+- [Wickra Feature Store for WebAssembly](https://feature-store.wickra.org/api/wasm): install line and a first example.
+- [Wickra Feature Store for C and C++](https://feature-store.wickra.org/api/c): install line and a first example.
+- [Wickra Feature Store for C#](https://feature-store.wickra.org/api/csharp): install line and a first example.
+- [Wickra Feature Store for Go](https://feature-store.wickra.org/api/go): install line and a first example.
+- [Wickra Feature Store for Java](https://feature-store.wickra.org/api/java): install line and a first example.
+- [Wickra Feature Store for R](https://feature-store.wickra.org/api/r): install line and a first example.
+
+## Ecosystem
+
+- [Wickra ecosystem](https://wickra.org/llms.txt): the core library, its documentation and all products built on it.

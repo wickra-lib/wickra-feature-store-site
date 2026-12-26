@@ -26,7 +26,7 @@ console.log(matrix.columns)
 ```
 
 The sequential WASM path produces a matrix byte-identical to the parallel native
-build. See the [live demo](/demo) for the Wickra core running in your browser.
+build. See the [live demo](https://live.wickra.org) for the Wickra core running in your browser.
 
 ## More
 

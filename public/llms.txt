@@ -16,7 +16,6 @@ Wickra Feature Store folds a serde `FeatureSpec` (a universe, an ordered list of
 
 ## Pages
 
-- [Demo](https://feature-store.wickra.org/demo): the indicator core running in the browser.
 - [Benchmarks](https://feature-store.wickra.org/benchmarks): measured cost, with the commands that reproduce it.
 - [About](https://feature-store.wickra.org/about): what it is, who it is for, how it is built.
 - [Wickra Feature Store for Rust](https://feature-store.wickra.org/api/rust): install line and a first example.

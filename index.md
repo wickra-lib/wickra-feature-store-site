@@ -135,8 +135,8 @@ WASM, plus a C ABI for C, C++, C#, Go, Java and R.
 
 ## Run it from any language
 
-Construct a `FeatureStore` from the JSON spec, then drive it with
-`command(json) -> json`. Every binding returns the same bytes.
+A `FeatureStore` takes its spec once. `build_batch` then folds a whole universe into a
+matrix in one call, while `push` and `build` grow the same matrix bar by bar.
 
 <InstallTabs :tabs="snippetTabs" />
 
@@ -147,10 +147,8 @@ feature column draws on the 495 O(1) streaming indicators the backtest registry
 resolves from [`wickra-core`](https://github.com/wickra-lib/wickra), so a matrix sees exactly
 the same numbers a backtest or a live chart would.
 
-The core itself ships more indicators than the registry carries: the registry
-takes every indicator a strategy can read as a number on each bar, and leaves
-out the few whose output is a table or optional (time-of-day profiles, the
-footprint, Ichimoku, Williams fractals), which `wickra-core` serves directly.
+A handful of core indicators cannot be a feature column —
+[why the registry leaves them out](https://backtest.wickra.org/#what-the-indicator-registry-carries).
 
-> Wickra Feature Store is a software library, not a trading system, and comes with
-> no warranty — use at your own risk.
+> Label columns look into the future by design: keep them out of a live model's input.
+> The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.

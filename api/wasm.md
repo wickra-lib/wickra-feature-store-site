@@ -5,13 +5,12 @@ Construct a `FeatureStore` from a JSON spec and drive it with
 `command(json) -> json`.
 
 ```bash
-npm install wickra-feature-store-wasm
+npm install wickra-feature-store-wasm    # a build for bundlers, ready on import
+# without a bundler, from the repository: wasm-pack build bindings/wasm --target web
 ```
 
 ```javascript
-import init, { FeatureStore } from 'wickra-feature-store-wasm'
-
-await init() // fetches and instantiates the .wasm module
+import { FeatureStore } from 'wickra-feature-store-wasm'
 
 const spec = JSON.stringify({
   universe: ['AAA'],

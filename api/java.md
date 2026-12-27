@@ -1,6 +1,7 @@
 # Java
 
-The Java binding links the C ABI via a small JNI shim. Construct a `FeatureStore`
+The Java binding calls the C ABI through the Foreign Function & Memory API, so it
+needs JDK 22 or later. Construct a `FeatureStore`
 from a JSON spec and drive it with `command(json) -> json`.
 
 ```xml

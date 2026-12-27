@@ -48,7 +48,7 @@ features:
 const installTabs = [
   { label: 'Python', lang: 'bash', code: 'pip install wickra-feature-store' },
   { label: 'Node',   lang: 'bash', code: 'npm install wickra-feature-store' },
-  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-feature-store' },
+  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-feature-store-core' },
   { label: 'WASM',   lang: 'bash', code: 'npm install wickra-feature-store-wasm' },
   { label: 'C',      lang: 'bash', code: '# prebuilt header + library from GitHub releases:\n# github.com/wickra-lib/wickra-feature-store/releases' },
   { label: 'C#',     lang: 'bash', code: 'dotnet add package Wickra.FeatureStore' },
@@ -94,6 +94,7 @@ console.log(matrix.columns)`
 const cliCode = `# Build a matrix from a directory of <SYMBOL>.csv candle files:
 wickra-feature-store --spec spec.json --data ./data              # JSON to stdout
 wickra-feature-store --spec spec.json --data ./data --format csv
+# Arrow and Parquet are a build feature: cargo install wickra-feature-store --features arrow
 wickra-feature-store --spec spec.json --data ./data --format parquet --out features.parquet`
 
 const snippetTabs = [
@@ -120,7 +121,7 @@ each row.
   ],
   "labels": [
     { "kind": "forward_return", "horizon": 5 },
-    { "kind": "triple_barrier", "horizon": 20, "upper": 2.0, "lower": 1.0 }
+    { "kind": "triple_barrier", "horizon": 20, "up": 0.02, "down": 0.01 }
   ],
   "scaling": "z_score"
 }

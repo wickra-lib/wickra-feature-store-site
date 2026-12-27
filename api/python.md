@@ -1,6 +1,6 @@
 # Python
 
-The Python package wraps the Rust core over the C ABI. Construct a `FeatureStore`
+The Python package is a native extension over the Rust core. Construct a `FeatureStore`
 from a JSON spec and drive it with `command(json) -> json`.
 
 ```bash

@@ -1,15 +1,17 @@
 ---
 layout: home
-title: Wickra Feature Store — ML-ready feature matrices from market data
+title: "Wickra Feature Store — ML feature matrices from market data"
 titleTemplate: false
 
 hero:
-  name: "Wickra Feature Store"
+  name: "Wickra Feature Store "
   text: "One spec. A feature matrix."
   tagline: "Fold OHLCV and microstructure event streams into ML-ready feature/label matrices over 495 streaming indicators. A build is a JSON FeatureSpec — data, not code — deterministic and byte-identical across ten languages."
   image:
     src: /wickra-mark.svg
     alt: Wickra Feature Store
+    width: 320
+    height: 320
   actions:
     - theme: brand
       text: View on GitHub
@@ -46,7 +48,7 @@ features:
 const installTabs = [
   { label: 'Python', lang: 'bash', code: 'pip install wickra-feature-store' },
   { label: 'Node',   lang: 'bash', code: 'npm install wickra-feature-store' },
-  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-feature-store' },
+  { label: 'Rust',   lang: 'bash', code: 'cargo add wickra-feature-store-core' },
   { label: 'WASM',   lang: 'bash', code: 'npm install wickra-feature-store-wasm' },
   { label: 'C',      lang: 'bash', code: '# prebuilt header + library from GitHub releases:\n# github.com/wickra-lib/wickra-feature-store/releases' },
   { label: 'C#',     lang: 'bash', code: 'dotnet add package Wickra.FeatureStore' },
@@ -92,6 +94,7 @@ console.log(matrix.columns)`
 const cliCode = `# Build a matrix from a directory of <SYMBOL>.csv candle files:
 wickra-feature-store --spec spec.json --data ./data              # JSON to stdout
 wickra-feature-store --spec spec.json --data ./data --format csv
+# Arrow and Parquet are a build feature: cargo install wickra-feature-store --features arrow
 wickra-feature-store --spec spec.json --data ./data --format parquet --out features.parquet`
 
 const snippetTabs = [
@@ -118,7 +121,7 @@ each row.
   ],
   "labels": [
     { "kind": "forward_return", "horizon": 5 },
-    { "kind": "triple_barrier", "horizon": 20, "upper": 2.0, "lower": 1.0 }
+    { "kind": "triple_barrier", "horizon": 20, "up": 0.02, "down": 0.01 }
   ],
   "scaling": "z_score"
 }
@@ -133,8 +136,8 @@ WASM, plus a C ABI for C, C++, C#, Go, Java and R.
 
 ## Run it from any language
 
-Construct a `FeatureStore` from the JSON spec, then drive it with
-`command(json) -> json`. Every binding returns the same bytes.
+A `FeatureStore` takes its spec once. `build_batch` then folds a whole universe into a
+matrix in one call, while `push` and `build` grow the same matrix bar by bar.
 
 <InstallTabs :tabs="snippetTabs" />
 
@@ -145,5 +148,8 @@ feature column draws on the 495 O(1) streaming indicators the backtest registry
 resolves from [`wickra-core`](https://github.com/wickra-lib/wickra), so a matrix sees exactly
 the same numbers a backtest or a live chart would.
 
-> Wickra Feature Store is a software library, not a trading system, and comes with
-> no warranty — use at your own risk.
+A handful of core indicators cannot be a feature column —
+[why the registry leaves them out](https://backtest.wickra.org/#what-the-indicator-registry-carries).
+
+> Label columns look into the future by design: keep them out of a live model's input.
+> The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.

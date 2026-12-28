@@ -9,7 +9,7 @@ runs in every one of ten languages and returns byte-for-byte identical results.
 
 - **The build is data.** A serde `FeatureSpec` — a `universe`, an ordered list of
   indicator / price / microstructure feature columns, and forward-looking label
-  columns. Because it is data, it crosses the C ABI and WASM unchanged.
+  columns.
 - **495 indicators.** Any feature column can reference any of them by name (`Rsi`,
   `Ema`, `Macd`, `BollingerBands`, …), emitted one row per bar.
 - **Forward-looking labels.** Forward returns over a horizon and triple-barrier
@@ -29,12 +29,14 @@ into a training pipeline.
 
 ## Open source
 
-Released under the **MIT OR Apache-2.0** license — permissive, OSI-approved, free
-for any use including commercial. Source, issues and releases on
-[GitHub](https://github.com/wickra-lib/wickra-feature-store).
+The matrix core and the CLI that writes it as JSON, CSV, Arrow or Parquet are in
+[wickra-lib/wickra-feature-store](https://github.com/wickra-lib/wickra-feature-store).
+License:
+[MIT](https://github.com/wickra-lib/wickra-feature-store/blob/main/LICENSE-MIT) or
+[Apache-2.0](https://github.com/wickra-lib/wickra-feature-store/blob/main/LICENSE-APACHE).
 
 ## Disclaimer
 
-Wickra Feature Store is a software library, **not** a trading system, and is
-provided **as-is with no warranty**. It transforms market data into features; it
-does not give financial advice. Use it at your own risk.
+Wickra Feature Store turns market data into features and labels; a model trained on
+them is yours to validate.
+The [Wickra disclaimer](https://wickra.org/about#disclaimer) applies.
